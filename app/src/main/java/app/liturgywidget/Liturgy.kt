@@ -7,6 +7,7 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -29,6 +30,31 @@ object Liturgy {
     private val ROMAN = arrayOf("", "I", "II", "III", "IV")
 
     private fun todayKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+    /**
+     * The calendar year in which the current liturgical year ends. A new one starts on the
+     * First Sunday of Advent, the Sunday that falls from November 27 to December 3.
+     */
+    private fun liturgicalYear(): Int {
+        val today = Calendar.getInstance()
+        val year = today.get(Calendar.YEAR)
+        val advent = Calendar.getInstance()
+        advent.set(year, Calendar.NOVEMBER, 27)
+        advent.add(Calendar.DAY_OF_MONTH, (8 - advent.get(Calendar.DAY_OF_WEEK)) % 7)
+        return if (today.get(Calendar.DAY_OF_YEAR) >= advent.get(Calendar.DAY_OF_YEAR)) year + 1 else year
+    }
+
+    /** The 1962 calendar has a one-year cycle, so it has no letter, only the years it spans. */
+    private fun tradYear(): String {
+        val end = liturgicalYear()
+        return "Liturgical year ${end - 1}\u2013${end % 100}"
+    }
+
+    /** The 1969 lectionary: Sunday cycle A, B or C, and weekday cycle I (odd years) or II (even). */
+    private fun modernYear(): String {
+        val end = liturgicalYear()
+        return "Year " + arrayOf("C", "A", "B")[end % 3] + " \u00b7 Weekday cycle " + if (end % 2 == 1) "I" else "II"
+    }
 
     private fun parse(text: String): JSONObject? =
         try {
@@ -111,7 +137,9 @@ object Liturgy {
             ?: return DayText(dateText, "No data for today", "", "Open the app to refresh.", "", "", "")
         val t = tradShort(day.getJSONObject("ef"))
         val m = modern(day.optJSONObject("of"))
-        return DayText(dateText, t.first, t.second, t.third, m.first, m.second, m.third)
+        val tradLine = "${t.second} \u00b7 ${tradYear()}"
+        val modLine = if (m.second.isEmpty()) modernYear() else "${m.second} \u00b7 ${modernYear()}"
+        return DayText(dateText, t.first, tradLine, t.third, m.first, modLine, m.third)
     }
 
     /** Everything for today: all Masses and all lessons, for the app screen. */
