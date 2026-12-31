@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.view.View
 import android.widget.RemoteViews
 import java.util.Calendar
 
@@ -53,6 +54,8 @@ class LiturgyWidget : AppWidgetProvider() {
             for (id in ids) {
                 val v = RemoteViews(context.packageName, R.layout.widget)
                 v.setTextViewText(R.id.date, d.date)
+                v.setTextViewText(R.id.meat, d.meat)
+                v.setViewVisibility(R.id.meat, if (d.meat.isEmpty()) View.GONE else View.VISIBLE)
                 v.setTextViewText(R.id.trad_name, d.tradName)
                 v.setTextViewText(R.id.trad_rank, d.tradRank)
                 v.setTextViewText(R.id.trad_reads, d.tradReads)

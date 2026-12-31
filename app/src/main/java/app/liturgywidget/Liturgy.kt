@@ -19,6 +19,8 @@ class DayText(
     val modName: String,
     val modRank: String,
     val modReads: String,
+    /** Fridays only; empty on other days. */
+    val meat: String = "",
 )
 
 object Liturgy {
@@ -54,6 +56,16 @@ object Liturgy {
     private fun modernYear(): String {
         val end = liturgicalYear()
         return "Year " + arrayOf("C", "A", "B")[end % 3] + " \u00b7 Weekday cycle " + if (end % 2 == 1) "I" else "II"
+    }
+
+    /**
+     * On a Friday, whether meat is allowed under the 1969 rules: only when a solemnity falls on it
+     * (canon 1251). Empty on other days, or when the 1969 day is unknown. Outside Lent, US law also
+     * permits another penance instead; this answers for keeping the abstinence itself.
+     */
+    private fun meatFriday(of: JSONObject?): String {
+        if (of == null || Calendar.getInstance().get(Calendar.DAY_OF_WEEK) != Calendar.FRIDAY) return ""
+        return if (of.optString("rank") == "Solemnity") "Meat Friday? Yes!" else "Meat Friday? No"
     }
 
     private fun parse(text: String): JSONObject? =
@@ -139,7 +151,7 @@ object Liturgy {
         val m = modern(day.optJSONObject("of"))
         val tradLine = "${t.second} \u00b7 ${tradYear()}"
         val modLine = if (m.second.isEmpty()) modernYear() else "${m.second} \u00b7 ${modernYear()}"
-        return DayText(dateText, t.first, tradLine, t.third, m.first, modLine, m.third)
+        return DayText(dateText, t.first, tradLine, t.third, m.first, modLine, m.third, meatFriday(day.optJSONObject("of")))
     }
 
     /** Everything for today: all Masses and all lessons, for the app screen. */
