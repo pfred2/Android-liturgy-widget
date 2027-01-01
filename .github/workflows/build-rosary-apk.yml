@@ -43,6 +43,14 @@ jobs:
             rosary/app/build/shots
             rosary/app/build/reports/tests
 
+      - name: TEMP commit test pictures to the work branch
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          mkdir -p docs && cp app/build/shots/*.png docs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs && git commit -m "Test pictures" && git push
+
       # Its own release, so the liturgy widget keeps the "latest" one.
       - name: Publish to the "rosary" release
         if: github.ref == 'refs/heads/main'

@@ -1,11 +1,11 @@
 package app.rosarywidget
 
+import android.appwidget.AppWidgetHostView
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
-import android.widget.FrameLayout
 import android.widget.ListView
 import org.junit.Assert.*
 import org.junit.Test
@@ -37,7 +37,8 @@ class ScreenTest {
     }
 
     private fun widget(name: String, d: Day, w: Int = 360, h: Int = 480): View {
-        val frame = FrameLayout(context)
+        // Android fills a widget's list only inside a real host view.
+        val frame = AppWidgetHostView(context)
         frame.addView(RosaryWidget.build(context, today, d).apply(context, frame))
         save(name, frame, w, h)
         return frame
