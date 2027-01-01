@@ -34,3 +34,5 @@ GitHub builds the APK (`.github/workflows/build-apk.yml`). To build locally you 
 - catholic-readings-api (MIT): https://github.com/cpbjr/catholic-readings-api. Its 1969 calendar and reading citations were collected from USCCB.
 - Only citations (book, chapter, verse) are stored. No Scripture text is included.
 - Book names are expanded from Divinum Officium's abbreviations by `scripts/regenerate.py`.
+
+The `rosary/` folder is a separate app with its own build. See [rosary/README.md](rosary/README.md).

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="card">#F21B2029</color>
+    <color name="solid">#FF1B2029</color>
+    <color name="plate">#FF2D3441</color>
+    <color name="ink">#FFE8EBF1</color>
+    <color name="dim">#FF9AA4B6</color>
+    <color name="gold">#FFE3C27C</color>
+    <color name="on_gold">#FF2A2110</color>
+</resources>
