@@ -62,6 +62,11 @@ class ScreenTest {
     )
 
     @Test fun tapsSaveAndLog() {
+        assertEquals(listOf(Rosary.setFor(today)), Store.day(context, today).sets)
+        val other = (Rosary.setFor(today) + 1) % 4
+        send("set", other)
+        assertEquals(listOf(other), Store.day(context, today).sets)
+        Store.save(context, today, Day(5))
         send("count", 10); send("set", 1); send("set", 3)
         for (b in (5..9) + (15..18)) send("decade", b)
         send("log", 0)

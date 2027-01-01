@@ -7,8 +7,8 @@ import java.time.LocalDate
 object Store {
     private fun prefs(c: Context) = c.getSharedPreferences("rosary", Context.MODE_PRIVATE)
 
-    /** A new day starts unchecked, with the number of decades that was last chosen. */
-    fun day(c: Context, date: LocalDate): Day = saved(c, date) ?: Day(prefs(c).getInt("count", 5))
+    /** A new day starts unchecked, with the number of decades that was last chosen. For 5, the weekday's set is selected. */
+    fun day(c: Context, date: LocalDate): Day = saved(c, date) ?: Day(prefs(c).getInt("count", 5)).suggest(date)
 
     fun saved(c: Context, date: LocalDate): Day? = Day.decode(prefs(c).getString(date.toString(), null))
 

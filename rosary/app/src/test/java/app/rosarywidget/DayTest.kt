@@ -44,6 +44,18 @@ class DayTest {
         assertEquals(d, d.toggleDecade(0).toggleSet(1).withCount(20))
     }
 
+    @Test fun weekdaySetIsSelectedAndCanBeReplaced() {
+        // 2027-01-03 is a Sunday.
+        val week = (0L..6).map { Rosary.setFor(LocalDate.of(2027, 1, 3).plusDays(it)) }
+        assertEquals(listOf(3, 0, 2, 3, 1, 2, 0), week)
+        val friday = LocalDate.of(2027, 1, 1)
+        val d = Day(5).suggest(friday)
+        assertEquals(listOf(2), d.sets)
+        assertEquals(listOf(0), d.toggleSet(0).suggest(friday).sets)
+        assertEquals(emptyList<Int>(), Day(10).suggest(friday).sets)
+        assertEquals(listOf(2), Day(20).withCount(5).suggest(friday).sets)
+    }
+
     @Test fun encodes() {
         for (d in listOf(Day(5), Day(15, listOf(3, 0, 2), 0xFFFFF, true))) assertEquals(d, Day.decode(d.encode()))
         assertNull(Day.decode(null)); assertNull(Day.decode("x"))

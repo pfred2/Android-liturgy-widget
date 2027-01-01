@@ -1,5 +1,8 @@
 package app.rosarywidget
 
+import java.time.DayOfWeek
+import java.time.LocalDate
+
 /** The rules, with no Android in them, so they can be unit tested. */
 object Rosary {
     val COUNTS = listOf(5, 10, 15, 20)
@@ -10,6 +13,14 @@ object Rosary {
         listOf("Agony in the Garden", "Scourging at the Pillar", "Crowning with Thorns", "Carrying of the Cross", "Crucifixion"),
         listOf("Resurrection", "Ascension", "Descent of the Holy Spirit", "Assumption", "Coronation of Mary"),
     )
+
+    /** The customary set for a weekday, in the schedule that includes the Luminous mysteries. */
+    fun setFor(date: LocalDate): Int = when (date.dayOfWeek!!) {
+        DayOfWeek.MONDAY, DayOfWeek.SATURDAY -> 0
+        DayOfWeek.THURSDAY -> 1
+        DayOfWeek.TUESDAY, DayOfWeek.FRIDAY -> 2
+        DayOfWeek.WEDNESDAY, DayOfWeek.SUNDAY -> 3
+    }
 }
 
 /**
@@ -32,6 +43,10 @@ data class Day(val count: Int, val picks: List<Int> = emptyList(), val mask: Int
         n == 20 -> copy(count = 20)
         else -> copy(count = n, picks = picks.take(n / 5))
     }
+
+    /** With 5 decades and nothing chosen, starts on the set of the weekday. Any other set can replace it. */
+    fun suggest(date: LocalDate): Day =
+        if (!logged && count == 5 && picks.isEmpty()) copy(picks = listOf(Rosary.setFor(date))) else this
 
     /** At the limit, a new set takes the place of the one chosen first. */
     fun toggleSet(s: Int): Day = when {

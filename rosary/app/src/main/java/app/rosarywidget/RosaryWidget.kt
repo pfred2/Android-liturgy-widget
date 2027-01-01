@@ -30,7 +30,7 @@ class RosaryWidget : AppWidgetProvider() {
                     val old = Store.day(context, today)
                     val n = intent.getIntExtra("n", -1)
                     val new = when (intent.getStringExtra("what")) {
-                        "count" -> old.withCount(n)
+                        "count" -> old.withCount(n).suggest(today)
                         "set" -> old.toggleSet(n)
                         "decade" -> old.toggleDecade(n)
                         "log" -> old.log()

@@ -11,8 +11,8 @@ android {
         applicationId = "app.rosarywidget"
         minSdk = 31
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // A fixed debug key, so every build is signed the same way and a new APK installs over the old one.
