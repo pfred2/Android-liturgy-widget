@@ -149,9 +149,10 @@ object Liturgy {
             ?: return DayText(dateText, "No data for today", "", "Open the app to refresh.", "", "", "")
         val t = tradShort(day.getJSONObject("ef"))
         val m = modern(day.optJSONObject("of"))
+        val tradReads = listOfNotNull(t.third, DivineIntimacy.todayLine()).joinToString("\n")
         val tradLine = "${t.second} \u00b7 ${tradYear()}"
         val modLine = if (m.second.isEmpty()) modernYear() else "${m.second} \u00b7 ${modernYear()}"
-        return DayText(dateText, t.first, tradLine, t.third, m.first, modLine, m.third, meatFriday(day.optJSONObject("of")))
+        return DayText(dateText, t.first, tradLine, tradReads, m.first, modLine, m.third, meatFriday(day.optJSONObject("of")))
     }
 
     /** Everything for today: all Masses and all lessons, for the app screen. */
@@ -174,6 +175,7 @@ object Liturgy {
         } else {
             sb.append(ef.optString("name")).append("\n").append(rank).append("\n").append(massLines(ef))
         }
+        DivineIntimacy.todayLine()?.let { sb.append(if (masses != null && masses.length() > 1) "\n\n" else "\n").append(it) }
         sb.append("\n\nMODERN · 1969\n")
         val t = modern(day.optJSONObject("of"))
         sb.append(t.first).append("\n")

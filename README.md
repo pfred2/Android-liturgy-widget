@@ -2,7 +2,7 @@
 
 Home-screen widget for Android that shows today's liturgical day twice:
 
-- **Traditional, 1962 Missal:** day name, class (I–IV), Epistle/lessons and Gospel.
+- **Traditional, 1962 Missal:** day name, class (I–IV), Epistle/lessons and Gospel, and the reading number of the day in *Divine Intimacy* (one-volume edition; 2027 to 2029, in `DivineIntimacy.kt`).
 - **Modern, 1969 Missal:** day name, rank (solemnity, feast, memorial...), readings, psalm and Gospel.
 
 Only book and verse numbers are shown. Tap the widget to open the app, which lists every lesson and every Mass of the day.
